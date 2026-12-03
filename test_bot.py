@@ -108,3 +108,20 @@ pages[bot.GUIDE_INDEX] += f"\n[AWS Certified Solutions Architect - Professional 
 pages[g] = "| Domain 1: Design Solutions for Organizational Complexity | 26% |\n| Domain 2: Design for New Solutions | 29% |"
 assert bot.find_guide() == (g, [("Domain 1: Design Solutions for Organizational Complexity", 26), ("Domain 2: Design for New Solutions", 29)]), bot.find_guide()
 print("ok guide watch")
+
+# error handler: a Telegram network blip is one WARNING line; any other error keeps its traceback
+import asyncio, io, logging, types
+from telegram.error import BadRequest, NetworkError, TimedOut
+buf = io.StringIO(); bot.log.addHandler(logging.StreamHandler(buf))
+def logged(err):
+    buf.seek(0); buf.truncate()
+    try:
+        raise err
+    except Exception as e:
+        asyncio.run(bot.on_error(None, types.SimpleNamespace(error=e)))
+    return buf.getvalue()
+for e in (NetworkError("httpx.ReadError: "), TimedOut()):
+    out = logged(e); assert out.count("\n") == 1 and "Traceback" not in out and "network error" in out, out
+for e in (ValueError("boom"), BadRequest("can't parse entities")):
+    out = logged(e); assert "Traceback" in out and str(e) in out, out
+print("ok error handler")

@@ -32,6 +32,7 @@ from pathlib import Path
 
 from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ParseMode
+from telegram.error import BadRequest, NetworkError
 from telegram.ext import (Application, CallbackQueryHandler, CommandHandler,
                           ContextTypes)
 
@@ -829,9 +830,19 @@ async def guide_watch(ctx: ContextTypes.DEFAULT_TYPE) -> None:
     await Dest(None, ctx.bot).send_message("\n".join(lines))
 
 
+async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """A Telegram network blip (the library retries by itself) is one WARNING line; anything else keeps its traceback."""
+    err = context.error
+    if isinstance(err, NetworkError) and not isinstance(err, BadRequest):   # TimedOut is a NetworkError; BadRequest is one too, but it is our bug
+        log.warning("Telegram network error (transient): %s", err)
+    else:
+        log.error("Unhandled error (update: %s)", type(update).__name__, exc_info=err)
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)   # its INFO lines print the bot token
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set (see bot.env.example)")
@@ -844,6 +855,7 @@ def main() -> None:
                      ("reset", cmd_reset), ("whoami", cmd_whoami), ("refresh", cmd_refresh), ("report", cmd_report)]:
         app.add_handler(CommandHandler(name, fn))
     app.add_handler(CallbackQueryHandler(on_button))
+    app.add_error_handler(on_error)
     if QUIZ_EVERY_MIN and BOT_CHAT and app.job_queue:
         app.job_queue.run_repeating(auto_quiz, interval=QUIZ_EVERY_MIN * 60, first=30)
     if STUDY_EVERY_MIN and BOT_CHAT and NOTES and app.job_queue:   # a slide topic every few hours, random order, no repeats
