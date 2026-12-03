@@ -1,6 +1,6 @@
 # AWS Certified Solutions Architect — Professional Portable
 
-A self-hosted Telegram study bot for the **AWS Certified Solutions Architect – Professional** exam (SAP-C02 until 16 Nov 2026, **SAP-C03** from 17 Nov 2026). It drills you with practice questions, draws an **AWS architecture diagram with official AWS icons** when you get one wrong, tracks your progress, and tells you every Sunday whether you are ready to sit the exam.
+A self-hosted Telegram study bot for the **AWS Certified Solutions Architect – Professional** exam (**SAP-C03**, the current version since 17 Nov 2026; it replaced SAP-C02). It drills you with practice questions, draws an **AWS architecture diagram with official AWS icons** when you get one wrong, tracks your progress, and tells you every Sunday whether you are ready to sit the exam.
 
 "Portable" because the whole thing is one container: drop it on any machine with Docker (a home NAS, a VPS, a laptop), give it a Telegram bot token and a Claude Code login, and study from your phone.
 

@@ -559,10 +559,11 @@ async def refresh_bank(ctx: ContextTypes.DEFAULT_TYPE, dest=None) -> None:
 
 # ── Weekly report + readiness ────────────────────────────────────────────────
 
-# ponytail: equal weights per source bank; replace with the five SAP-C03 domains + weights once AWS publishes them (2026-10-27)
-WEIGHTS = {"Cloud-native design & implementation": 20, "Security, compliance & governance": 20,   # provisional: equal
-           "Cost-optimized design": 20, "Resilience, migration & business continuity": 20,      # until the SAP-C03 guide
-           "Operational excellence & automation": 20}                                            # is public (27 Oct 2026)
+# Official SAP-C03 weights (exam guide, read 2026-12-03). The keys are the bot's short names for the five domains
+# (data/domains.json and the portal's study/sapc03.json join on them), so the names stay as they are.
+WEIGHTS = {"Cloud-native design & implementation": 25, "Security, compliance & governance": 25,
+           "Cost-optimized design": 15, "Resilience, migration & business continuity": 15,
+           "Operational excellence & automation": 20}
 PASS = 750
 
 
@@ -612,11 +613,11 @@ def report_text(m: dict, now: datetime) -> str:
     return "\n".join(lines)
 
 
-COACH = """You are an exam coach for the AWS Certified Solutions Architect - Professional exam (SAP-C03 from
-17 Nov 2026: 75 questions, 180 min, pass 750/1000, five domains: cloud-native design; security, compliance
-and governance; cost-optimised design; resilience, migration and business continuity; operational
-excellence and automation; new emphasis on Bedrock/agentic AI, resilience engineering, DevSecOps, Iceberg
-lakehouse, post-quantum KMS). The 'domains' in the numbers are practice-question source banks, not exam
+COACH = """You are an exam coach for the AWS Certified Solutions Architect - Professional exam (SAP-C03, the
+current version since 17 Nov 2026: 75 questions, 180 min, pass 750/1000, five domains: cloud-native design
+25%; security, compliance and governance 25%; cost-optimised design 15%; resilience, migration and business
+continuity 15%; operational excellence and automation 20%; new emphasis on Bedrock/agentic AI, resilience
+engineering, DevSecOps, Iceberg lakehouse, post-quantum KMS). The 'domains' in the numbers are these exam
 domains. Given the student's practice numbers, write a frank 120-word assessment in plain text (no
 markdown, no headings): are they ready to sit the exam, which two areas to drill next week and why, and
 one concrete study action. Be specific to the numbers; do not restate them all."""
