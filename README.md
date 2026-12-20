@@ -26,7 +26,7 @@ Commands: `/quiz` `/study` `/explain` `/report` `/stats` `/refresh` `/reset` `/w
 
 ## What ships in this repo
 
-- **80 original SAP-C03 scenario questions** in `banks/`, written for the new skill areas AWS announced for SAP-C03 (Bedrock agents and guardrails, AgentCore, resilience engineering, VPC Lattice, DevSecOps, Iceberg lakehouse and Clean Rooms, post-quantum KMS). Unofficial; verify details against the AWS docs.
+- **110 original SAP-C03 scenario questions** in `banks/`, written for the new skill areas AWS announced for SAP-C03 (Bedrock agents and guardrails, AgentCore, resilience engineering, VPC Lattice, DevSecOps, Iceberg lakehouse and Clean Rooms, post-quantum KMS). Unofficial; verify details against the AWS docs.
 - The bot, the bank builder, the Docker files and the architecture diagram.
 
 Third-party practice questions (AWS's official sample questions, community sites, other GitHub banks) are **not** redistributed here. `online_parsers.py` parses pages downloaded into `sources/online/` (open-exam-prep, certsafari, certland, PatrickWiloak's CC BY bank, Whizlabs/examcert/Digital Cloud/techpracticeexams blog samples). `build_csv.py` knows how to parse several of them from files you download yourself into `sources/` (see the parser sections for the expected file names); anything missing is skipped. Your compiled `data/questions.csv` stays on your disk.
@@ -50,7 +50,7 @@ Third-party practice questions (AWS's official sample questions, community sites
 ## Setup
 
 1. `@BotFather` → `/newbot` → token into `bot.env` (`TELEGRAM_BOT_TOKEN`). Send `/whoami` to the bot and put your ID in `ALLOWED_USER_IDS`.
-2. `python -I build_csv.py` → `data/questions.csv` (80 rows from the shipped banks; more if you add `sources/`).
+2. `python -I build_csv.py` → `data/questions.csv` (110 rows from the shipped banks; more if you add `sources/`).
 3. Group topic (optional): add the bot to the group and set `BOT_CHAT=<chat_id>/<topic_id>`.
 4. Docker host: `claude setup-token` on your PC → `CLAUDE_CODE_OAUTH_TOKEN` in `bot.env`, copy the folder, then
    ```sh
